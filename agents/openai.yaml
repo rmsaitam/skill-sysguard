@@ -1,0 +1,4 @@
+interface:
+  display_name: "SysGuard"
+  short_description: "Diagnose and fix systems with reversible actions"
+  default_prompt: "Use $sysguard to inspect the system first, ask for consent item by item, log every reversible action, and write a validated report."
