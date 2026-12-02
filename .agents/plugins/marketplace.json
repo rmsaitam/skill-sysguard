@@ -1,0 +1,21 @@
+{
+  "name": "sysguard",
+  "interface": {
+    "displayName": "SysGuard"
+  },
+  "plugins": [
+    {
+      "name": "sysguard",
+      "description": "Cautious diagnostic, optimization, hardware and network support, security and reversible remediation orchestrator for Windows, macOS, Linux and FreeBSD servers and desktops.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
