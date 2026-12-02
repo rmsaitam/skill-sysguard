@@ -1,5 +1,7 @@
 # SysGuard
 
+[![skills.sh](https://skills.sh/b/rmsaitam/skill-sysguard)](https://skills.sh/rmsaitam/skill-sysguard)
+
 SysGuard is a cautious, read-only-first system diagnostic and optimization skill for
 Windows, macOS, Linux, and FreeBSD. It inspects a machine, explains what it found, and
 prepares reversible actions that the user approves one item at a time.
@@ -23,20 +25,33 @@ undo path.
 
 ## Install
 
-Clone the repository and add it as a plugin in your agent host:
+### skills.sh
 
-```sh
-git clone https://github.com/rmsaitam/skill-sysguard.git
+```bash
+# Install into the current project after choosing the agents interactively
+npx skills add rmsaitam/skill-sysguard
+
+# Install globally into the user home config for every project, skipping prompts
+npx skills add rmsaitam/skill-sysguard -g -y
+
+# List the skill without installing it
+npx skills add rmsaitam/skill-sysguard --list
 ```
 
+### Plugin hosts
+
+Install through the manifests in `.claude-plugin/`, `.codex-plugin/`,
+`.cursor-plugin/`, `.github/plugin/`, or `.agents/plugins/`.
+
+### Manual install
+
 For a manual install, copy `skills/sysguard/` into your agent's skills directory and
-copy `commands/` into its commands directory. The plugin manifests in
-`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.github/plugin/`, and
-`.agents/plugins/` describe the supported hosts.
+copy `commands/` into its commands directory.
 
 Requirements:
 
 - Python 3.10 or newer.
+- Node.js 22.20 or newer for installation through `skills.sh`.
 - `pytest` and `pytest-cov` for development only.
 - No runtime Python dependencies.
 
