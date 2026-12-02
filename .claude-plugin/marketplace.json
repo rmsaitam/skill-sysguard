@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sysguard",
+  "description": "SysGuard plugin for AI coding agents.",
+  "owner": {
+    "name": "Reginaldo (rmsaitam)",
+    "url": "https://github.com/rmsaitam/skill-sysguard"
+  },
+  "plugins": [
+    {
+      "name": "sysguard",
+      "description": "Cautious diagnostic, optimization, hardware and network support, security and reversible remediation orchestrator for Windows, macOS, Linux and FreeBSD servers and desktops.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}
