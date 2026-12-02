@@ -1,0 +1,16 @@
+{
+  "name": "sysguard",
+  "owner": {
+    "name": "Reginaldo (rmsaitam)"
+  },
+  "metadata": {
+    "description": "SysGuard plugin for AI coding agents."
+  },
+  "plugins": [
+    {
+      "name": "sysguard",
+      "source": ".",
+      "description": "Cautious diagnostic, optimization, hardware and network support, security and reversible remediation orchestrator for Windows, macOS, Linux and FreeBSD servers and desktops."
+    }
+  ]
+}
