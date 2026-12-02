@@ -1,0 +1,49 @@
+{
+  "name": "sysguard",
+  "version": "0.1.0",
+  "description": "Cautious diagnostic, optimization, hardware and network support, security and reversible remediation orchestrator for Windows, macOS, Linux and FreeBSD servers and desktops.",
+  "author": {
+    "name": "Reginaldo (rmsaitam)",
+    "url": "https://github.com/rmsaitam/skill-sysguard"
+  },
+  "homepage": "https://github.com/rmsaitam/skill-sysguard",
+  "repository": "https://github.com/rmsaitam/skill-sysguard",
+  "license": "MIT",
+  "keywords": [
+    "sysadmin",
+    "diagnostics",
+    "hardware",
+    "network",
+    "security",
+    "freebsd",
+    "linux",
+    "macos",
+    "windows",
+    "rollback",
+    "jsonl"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SysGuard",
+    "shortDescription": "Diagnose and fix systems with reversible actions",
+    "longDescription": "A cautious support and infrastructure orchestrator for Windows, macOS, Linux and FreeBSD servers and desktops. It inspects first, explains each finding, asks for individual consent, records every change in a JSONL audit log, prefers snapshots and restore points, and supports controlled undo. Areas include disk, memory, startup items, power, applications, drivers, printers, network, security and backups.",
+    "developerName": "Reginaldo (rmsaitam)",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/rmsaitam/skill-sysguard",
+    "defaultPrompt": [
+      "Run a full SysGuard diagnostic and write a validated report",
+      "Diagnose disk, memory and network issues without changing anything",
+      "Audit a skill for prompt injection, secrets and destructive commands",
+      "Undo the reversible SysGuard actions I approved today"
+    ],
+    "brandColor": "#059669",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": []
+  }
+}
