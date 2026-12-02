@@ -1,0 +1,28 @@
+{
+  "name": "sysguard",
+  "version": "0.1.0",
+  "description": "Cautious diagnostic, optimization, hardware and network support, security and reversible remediation orchestrator for Windows, macOS, Linux and FreeBSD servers and desktops.",
+  "author": {
+    "name": "Reginaldo (rmsaitam)",
+    "url": "https://github.com/rmsaitam/skill-sysguard"
+  },
+  "homepage": "https://github.com/rmsaitam/skill-sysguard",
+  "repository": "https://github.com/rmsaitam/skill-sysguard",
+  "license": "MIT",
+  "keywords": [
+    "sysadmin",
+    "diagnostics",
+    "hardware",
+    "network",
+    "security",
+    "freebsd",
+    "linux",
+    "macos",
+    "windows",
+    "rollback",
+    "jsonl"
+  ],
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "logo": "assets/logo.svg"
+}
