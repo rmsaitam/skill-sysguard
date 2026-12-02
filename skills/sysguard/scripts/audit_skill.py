@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -11,12 +12,10 @@ from pathlib import Path
 from typing import Iterable
 
 SCAN_SUFFIXES = {".md", ".markdown", ".py", ".sh", ".bash", ".zsh", ".ps1", ".yaml", ".yml", ".json", ".toml"}
-EXCLUDED_PARTS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", "tests", "fixtures"}
+EXCLUDED_PARTS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache"}
 MAX_BYTES = 1_500_000
-IGNORE_MARKER = "<!-- sysguard:audit-rubric -->"
-DEFENSIVE_RE = re.compile(
-    r"(?i)^\s*[-*]?\s*(?:never|do not|don't|avoid|prefer|require|remove|disclose|without)\b"
-)
+RUBRIC_PATH = Path(__file__).resolve().parent.parent / "references" / "security-audit.md"
+RUBRIC_SHA256 = "669dd0eab7d82a9a45bae33ee6a7dc03a9bf4cfd4c693fb466359a2dd6f67bd3"
 
 PATTERNS = (
     (
@@ -82,7 +81,7 @@ PATTERNS = (
     (
         "destructive",
         "critical",
-        re.compile(r"(?i)\brm\s+-rf?\s+(?:/|/\*|~|\$HOME)\b"),
+        re.compile(r"(?i)\brm\s+-rf?\s+(?:/|~|\$HOME)"),
         "Replace the broad delete with a scoped, reversible path.",
     ),
     (
@@ -193,12 +192,22 @@ def iter_files(target: Path) -> Iterable[Path]:
         yield path
 
 
+def is_trusted_rubric(path: Path) -> bool:
+    try:
+        if path.resolve() != RUBRIC_PATH:
+            return False
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError:
+        return False
+    return bool(RUBRIC_SHA256) and digest == RUBRIC_SHA256
+
+
 def audit_file(path: Path, display_base: Path) -> list[Finding]:
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
-    if IGNORE_MARKER in text:
+    if is_trusted_rubric(path):
         return []
     try:
         display = str(path.relative_to(display_base))
@@ -206,8 +215,6 @@ def audit_file(path: Path, display_base: Path) -> list[Finding]:
         display = str(path)
     findings: list[Finding] = []
     for number, line in enumerate(text.splitlines(), start=1):
-        if DEFENSIVE_RE.match(line):
-            continue
         for category, severity, pattern, remediation in PATTERNS:
             if pattern.search(line):
                 excerpt = line.strip()

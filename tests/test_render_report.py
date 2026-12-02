@@ -38,6 +38,43 @@ def test_inline_formatting_and_escaping():
     assert '<a href="https://example.com?a=1&amp;b=2">site</a>' in output
 
 
+def test_unsafe_link_schemes_are_rendered_as_text():
+    payloads = (
+        "javascript:alert(1)",
+        "JaVaScRiPt:alert(1)",
+        "data:text/html,<svg/onload=alert(1)>",
+        "vbscript:msgbox(1)",
+        "file:///etc/passwd",
+        "javascript&#x3a;alert(1)",
+        "javascript&amp;#x3a;alert(1)",
+        "java\tscript:alert(1)",
+        "//evil.example/path",
+        "\\\\evil.example\\path",
+    )
+    for payload in payloads:
+        output = rr.render_markdown(f"[click]({payload})\n")
+        assert "href=" not in output
+        assert '<span class="unsafe-link">click</span>' in output
+
+
+def test_safe_link_schemes_and_relative_targets_are_preserved():
+    markdown = (
+        "[web](https://example.com)\n"
+        "[plain](http://example.com)\n"
+        "[mail](mailto:user@example.com)\n"
+        "[anchor](#section)\n"
+        "[relative](./docs/page.html)\n"
+        "[root](/docs/page.html)\n"
+    )
+    output = rr.render_markdown(markdown)
+    assert '<a href="https://example.com">web</a>' in output
+    assert '<a href="http://example.com">plain</a>' in output
+    assert '<a href="mailto:user@example.com">mail</a>' in output
+    assert '<a href="#section">anchor</a>' in output
+    assert '<a href="./docs/page.html">relative</a>' in output
+    assert '<a href="/docs/page.html">root</a>' in output
+
+
 def test_fenced_code_is_escaped():
     output = rr.render_markdown("```python\nprint('<x>')\n```\n")
     assert '<pre><code class="language-python">' in output

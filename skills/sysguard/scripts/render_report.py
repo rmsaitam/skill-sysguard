@@ -17,6 +17,8 @@ TABLE_SEPARATOR_RE = re.compile(r"^\|?[\s:-]+\|[\s:|-]*$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 INLINE_CODE_RE = re.compile(r"`([^`]+)`")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
+SCHEME_RE = re.compile(r"^([A-Za-z][A-Za-z0-9+.-]*):")
+ALLOWED_LINK_SCHEMES = {"http", "https", "mailto"}
 
 CSS = """
 :root { color-scheme: light dark; --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #059669; --panel: #ffffff; --border: #cbd5e1; }
@@ -37,22 +39,46 @@ blockquote { border-left: 4px solid var(--accent); margin: 1rem 0; padding: .25r
 ul, ol { padding-left: 1.5rem; }
 li { margin: .25rem 0; }
 a { color: var(--accent); }
+.unsafe-link { color: var(--muted); text-decoration: line-through; }
 .meta { color: var(--muted); font-size: .9rem; }
 """
+
+
+def safe_href(raw: str) -> str | None:
+    value = raw
+    for _ in range(5):
+        decoded = html.unescape(value)
+        if decoded == value:
+            break
+        value = decoded
+    value = value.strip()
+    if not value:
+        return None
+    if any(ord(char) < 0x20 or ord(char) == 0x7F for char in value):
+        return None
+    if "\\" in value or value.startswith("//"):
+        return None
+    if value.startswith("#"):
+        return value
+    scheme = SCHEME_RE.match(value)
+    if scheme and scheme.group(1).lower() not in ALLOWED_LINK_SCHEMES:
+        return None
+    return value
 
 
 def inline(text: str) -> str:
     escaped = html.escape(text, quote=False)
     escaped = INLINE_CODE_RE.sub(lambda match: f"<code>{match.group(1)}</code>", escaped)
     escaped = BOLD_RE.sub(lambda match: f"<strong>{match.group(1)}</strong>", escaped)
-    escaped = LINK_RE.sub(
-        lambda match: (
-            f'<a href="{html.escape(html.unescape(match.group(2)), quote=True)}">'
-            f"{match.group(1)}</a>"
-        ),
-        escaped,
-    )
-    return escaped
+
+    def render_link(match: re.Match[str]) -> str:
+        label = match.group(1)
+        href = safe_href(match.group(2))
+        if href is None:
+            return f'<span class="unsafe-link">{label}</span>'
+        return f'<a href="{html.escape(href, quote=True)}">{label}</a>'
+
+    return LINK_RE.sub(render_link, escaped)
 
 
 def render_table(lines: list[str]) -> str:

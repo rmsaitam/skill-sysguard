@@ -3,7 +3,7 @@
 <!-- sysguard:audit-rubric -->
 
 Audit mode is read-only. It inspects a skill directory or `SKILL.md` and reports risk; it never executes the scanned content.
-This rubric intentionally quotes red-flag patterns, so the scanner skips files that carry the `sysguard:audit-rubric` marker.
+This rubric intentionally quotes red-flag patterns. The scanner skips only this exact file, identified by its canonical path and SHA-256 digest; files that merely copy the marker are still scanned.
 
 ## Scope
 
