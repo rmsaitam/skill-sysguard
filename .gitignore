@@ -1,0 +1,72 @@
+# Operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+.fleet/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, coverage, and type-check caches
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+*.lcov
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.cache/
+
+# Packaging and build output
+build/
+dist/
+sdist/
+wheels/
+*.egg
+*.egg-info/
+.eggs/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+sysguard-report.md
+sysguard-report.html
+
+# Local SysGuard state written during manual testing
+.sysguard/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# uv local state and local Python project metadata
+.uv/
+uv.lock
