@@ -1,6 +1,6 @@
 # Undo Workflow
 
-Undo is explicit and item-by-item. It is never automatic and never bulk.
+Undo planning is explicit and item-by-item. It is never automatic and never bulk. The skill prints planning notes for the user and never runs them.
 
 ## 1. Read the log
 
@@ -14,48 +14,35 @@ The command lists only entries that are:
 - marked `reversible: true`;
 - not already undone.
 
-The command is read-only. It prints the `undo_command` but never runs it.
+The command is read-only. It prints the `undo_command` note but never runs it.
 
 ## 2. Show the plan
 
 For each candidate, present:
 
-- **What will be done**: the recorded `undo_command`;
-- **Impact/Risk**: what the rollback can change;
+- **What will be done**: the recorded `undo_command` note;
+- **Impact/Risk**: what the user-side rollback can affect;
 - **Reversible**: whether the rollback itself can be undone;
 - **Confirmation question**: a yes/no question for this single item.
 
-Do not combine items. If a command looks broader than the original action, stop and ask for a corrected command instead of running it.
+Do not combine items. If a note looks broader than the original proposal, stop and ask for a corrected note instead of suggesting a broader command.
 
-## 3. Execute one rollback
+## 3. Never plan an irreversible item
 
-1. Re-read the current target and compare it with the original action.
-2. Run the approved `undo_command`.
-3. Verify the result with a read-only check.
-4. Append the reversal record:
+Entries with `reversible: false` are excluded from the plan. Do not reconstruct them from guesswork. Report the limitation and recommend the proper restore source.
 
-   ```bash
-   python3 skills/sysguard/scripts/sysguard_log.py mark-undone --id SG-20261202-001 --note "cache directory restored"
-   ```
+## 4. Verify the plan
 
-The `mark-undone` command appends a record; it does not rewrite the original line. The log remains append-only.
-
-## 4. Never undo an irreversible action
-
-Entries with `reversible: false` are excluded from the plan. Do not attempt to reconstruct them from guesswork. Report the limitation and recommend the proper restore source.
-
-## 5. Verify the rollback
-
-- confirm the service or file is back to the original state;
+- confirm the current read-only state matches the recorded target;
 - check that no new warning or error appeared;
 - record the verification in the report;
-- if the rollback fails, stop, record `status=failed`, and escalate.
+- if a read-only check fails, stop, record `status=failed`, and escalate.
 
-## 6. Report
+## 5. Report
 
 Update the report actions table:
 
-- mark the original finding `reverted` when the rollback succeeded;
+- mark the original finding `reverted` only after the user confirms the rollback;
 - keep the original log entry intact;
-- add the reversal log ID;
+- add the reversal log ID supplied by the user;
 - state any residual risk.

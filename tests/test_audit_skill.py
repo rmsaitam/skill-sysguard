@@ -165,3 +165,15 @@ def test_builtin_skill_is_clean():
     report = audit.audit_target(skill_root)
     assert report.ok
     assert report.findings == []
+
+
+def test_skill_docs_declare_read_only_trust_boundary():
+    skill_root = Path(audit.__file__).resolve().parent.parent
+    docs = [skill_root / "SKILL.md", *sorted((skill_root / "references").glob("*.md"))]
+    text = "\n".join(path.read_text(encoding="utf-8") for path in docs)
+    for literal in ("lpstat -t", "Get-PrintJob", "dmesg", "log show"):
+        assert literal not in text
+    lowered = text.lower()
+    assert "never changes host state" in lowered
+    assert "untrusted data" in lowered
+    assert "user carries out" in lowered

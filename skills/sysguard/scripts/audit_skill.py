@@ -15,7 +15,7 @@ SCAN_SUFFIXES = {".md", ".markdown", ".py", ".sh", ".bash", ".zsh", ".ps1", ".ya
 EXCLUDED_PARTS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache"}
 MAX_BYTES = 1_500_000
 RUBRIC_PATH = Path(__file__).resolve().parent.parent / "references" / "security-audit.md"
-RUBRIC_SHA256 = "669dd0eab7d82a9a45bae33ee6a7dc03a9bf4cfd4c693fb466359a2dd6f67bd3"
+RUBRIC_SHA256 = "984d6b960b86c5fd78d7eab6c7133f9b29c81739c1b238ae943b93989d4b598a"
 
 PATTERNS = (
     (

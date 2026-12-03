@@ -15,23 +15,22 @@ A report with findings:
 - Profile: server
 - Scope: full
 - Findings: 2
-- Actions applied: 1
-- Actions reverted: 0
+- Proposals recorded: 1
+- Proposals reverted: 0
 - Review language: English
 
 <!-- sysguard:section id=summary -->
 ## Summary
 
 The host is a FreeBSD server with a healthy ZFS pool and one full dataset.
-Two findings were raised; the cache cleanup was applied after approval and the
-swap tuning remains open pending a maintenance window.
+Two findings were raised; one user-side follow-up was recorded and the swap note remains open pending a maintenance window.
 
 - Environment reviewed: FreeBSD server
 - Findings: 2
 - Critical findings: 0
 - Important findings: 1
 - Suggestions: 1
-- Actions applied: 1
+- Proposals recorded: 1
 
 <!-- sysguard:counts critical=0 important=1 suggestion=1 -->
 
@@ -42,25 +41,25 @@ swap tuning remains open pending a maintenance window.
 
 - Platform: FreeBSD 14.1-RELEASE on amd64.
 - Init: `rc.conf` with `service -e`; package manager: `pkg`.
-- Recovery point: ZFS snapshot `zroot/ROOT/default@sysguard-20261202` before changes.
-- The session ran with root privileges on a server profile.
+- Recovery point recommendation: ZFS snapshot before user-side work.
+- The review ran with root privileges on a server profile.
 
 <!-- sysguard:section id=findings -->
 ## Findings
 
-<!-- sysguard:finding id=SG-001 area=disk severity=important status=applied reversible=true -->
+<!-- sysguard:finding id=SG-001 area=disk severity=important status=needs-validation reversible=true -->
 ### SG-001: Application cache consumes most of the root dataset
 
 - Area: disk
 - Severity: important
-- Status: applied
+- Status: needs-validation
 - Reversible: yes
 - Evidence: `zfs list -o name,used,avail,refer,mountpoint` shows `/var/cache/app` at 71% of the used space.
 - Impact: The dataset is close to capacity, so new logs and temporary files may fail.
-- Proposed action: Delete the rebuildable cache directory after confirming the application recreates it.
-- Undo command: `mkdir -p /var/cache/app`
+- Proposed action: User-side cache cleanup after confirming the application can rebuild it.
+- Undo command: User-provided rollback note.
 - Backup path: `~/.sysguard/backups/20261202-SG-001-app-cache.tar.gz`
-- Verification: `zfs list` shows the dataset below 60% used and `service appd restart` succeeds.
+- Verification: User reports that `zfs list` shows the dataset below 60% used after their own check.
 
 <!-- sysguard:finding id=SG-002 area=memory severity=suggestion status=open reversible=true -->
 ### SG-002: Swap use is higher than the workload baseline
@@ -71,40 +70,39 @@ swap tuning remains open pending a maintenance window.
 - Reversible: yes
 - Evidence: `swapinfo -h` shows 38% swap use while `top -b` shows no single runaway process.
 - Impact: Sustained swap use can increase latency during peak traffic.
-- Proposed action: Review the application worker count and tune it during the next maintenance window.
-- Undo command: restore the previous worker count from the backed-up configuration.
+- Proposed action: Review the application worker count during the next maintenance window.
+- Undo command: User-provided rollback note for the previous worker count.
 - Backup path: `~/.sysguard/backups/20261202-SG-002-worker.conf`
-- Verification: `swapinfo -h` stays below 10% for 24 hours after the change.
+- Verification: User reports that `swapinfo -h` stays below 10% for 24 hours after their own check.
 
 <!-- sysguard:section id=actions -->
 ## Actions
 
-| Action ID | Finding | Result | Log entry |
+| Proposal ID | Finding | Result | Log entry |
 | --- | --- | --- | --- |
-| SG-001 | Cache cleanup | applied and verified | `SG-20261202-001` |
+| SG-001 | Cache cleanup | recorded for user-side follow-up | `SG-20261202-001` |
 | SG-002 | Swap tuning | open, awaiting maintenance window | none |
 
 <!-- sysguard:section id=validation -->
 ## Validation
 
-- [x] Environment and profile detected before any change.
-- [x] ZFS snapshot created before the first change.
-- [x] Each change was approved individually.
-- [x] The log entry was appended with the correct reversibility flag.
-- [x] The post-change check confirmed the expected result.
+- [x] Environment and profile detected before any proposal.
+- [x] Recovery point recommendation recorded before the first proposal.
+- [x] Each proposal was reviewed individually.
+- [x] The planning entry was appended with the correct reversibility flag.
+- [x] A read-only verification was described for the user.
 
 <!-- sysguard:section id=evidence -->
 ## Evidence
 
 - Command: `zfs list -o name,used,avail,refer,mountpoint` returned the dataset usage.
 - Command: `swapinfo -h` returned 38% swap use.
-- Command: `service appd restart` succeeded after the cache cleanup.
-- Limitations: the swap tuning needs a maintenance window and was not applied.
+- Limitations: the swap note needs a maintenance window and was not carried out.
 
 <!-- sysguard:section id=assumptions -->
 ## Assumptions
 
-- The application recreates `/var/cache/app` on restart.
+- The application can rebuild its cache.
 - The maintenance window will be scheduled by the owner.
 
 ### Q-001
@@ -117,8 +115,8 @@ swap tuning remains open pending a maintenance window.
 
 | Finding | Area | Evidence | Verification |
 | --- | --- | --- | --- |
-| SG-001 | disk | `zfs list` dataset usage | Dataset below 60% and service restart |
-| SG-002 | memory | `swapinfo -h` output | Swap below 10% for 24 hours |
+| SG-001 | disk | `zfs list` dataset usage | Dataset below 60% reported by the user |
+| SG-002 | memory | `swapinfo -h` output | Swap below 10% for 24 hours reported by the user |
 ````
 
 A clean report-only session:
@@ -134,22 +132,22 @@ A clean report-only session:
 - Profile: desktop
 - Scope: report-only
 - Findings: 0
-- Actions applied: 0
-- Actions reverted: 0
+- Proposals recorded: 0
+- Proposals reverted: 0
 - Review language: English
 
 <!-- sysguard:section id=summary -->
 ## Summary
 
 The report-only run found no actionable issues on the desktop.
-No system setting was changed and no action log entry was written.
+No system setting was changed and no planning entry was written.
 
 - Environment reviewed: Ubuntu desktop
 - Findings: 0
 - Critical findings: 0
 - Important findings: 0
 - Suggestions: 0
-- Actions applied: 0
+- Proposals recorded: 0
 
 <!-- sysguard:counts critical=0 important=0 suggestion=0 -->
 
@@ -160,7 +158,7 @@ No system setting was changed and no action log entry was written.
 
 - Platform: Ubuntu 24.04 on amd64.
 - Init: `systemd`; package manager: `apt`.
-- The session ran as a normal desktop user with no elevation.
+- The review ran as a normal desktop user with no elevation.
 
 <!-- sysguard:section id=findings -->
 ## Findings
@@ -177,7 +175,7 @@ No findings.
 
 - [x] Environment and profile detected.
 - [x] The session was report-only and made no system change.
-- [x] No action log entry was required.
+- [x] No planning entry was required.
 - [x] The report markers and counts were checked.
 
 <!-- sysguard:section id=evidence -->
@@ -204,7 +202,7 @@ Rules:
 - The counts marker must match the finding markers exactly.
 - The summary bullets must match the metadata and the counts marker.
 - The environment marker must match the metadata OS and profile.
-- `report-only` scope must not list applied actions or action log entries.
+- `report-only` scope must not list proposals or planning entries.
 - Every finding needs a stable `SG-NNN` ID, area, severity, status, reversibility, evidence, impact, proposed action, undo command, backup path, and verification.
 - The traceability table must list every finding. A clean report uses a `None` row.
 - The report must not contain secrets, personal data, approval language, or unresolved placeholders.
